@@ -6,3 +6,10 @@ __pycache__/
 # logs and sound-test results (may contain recordings from your PC)
 *.log
 diag/
+
+# build output (GitHub Actions / PyInstaller)
+build/
+dist/
+release/
+*.spec
+icon.ico

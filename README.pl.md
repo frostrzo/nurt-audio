@@ -4,16 +4,24 @@
 
 Nurt Audio wysyła dźwięk z komputera z Windows na HomePoda (także mini) albo inny głośnik AirPlay. HomePod pojawia się na zwykłej liście wyjść dźwięku w Windows: wybierasz go jak słuchawki i dźwięk leci z HomePoda.
 
-## Start
+## Pobieranie i instalacja
 
-1. Dwuklik na **`Start Nurt Audio.bat`**. Za pierwszym razem instaluje biblioteki (ok. minuty). Potrzebny jest [Python 3.10+](https://www.python.org/downloads/) z zaznaczonym *Add python.exe to PATH*.
-2. Wybierz język (angielski albo polski). Potem otworzy się instrukcja konfiguracji (`nurt_audio/guide_pl.html`). W skrócie:
+1. Wejdź w **[Releases](../../releases/latest)** i pobierz **`NurtAudio.exe`**. Nie trzeba instalować Pythona ani niczego innego.
+2. Przenieś plik w stałe miejsce, np. `Dokumenty\Nurt Audio\`. Stamtąd będzie uruchamiał się razem z Windows.
+3. Uruchom go. Windows może pokazać komunikat *„System Windows ochronił ten komputer”*, bo aplikacja nie ma podpisu cyfrowego (certyfikat do podpisu jest drogi jak na darmowy projekt). Kliknij **Więcej informacji → Uruchom mimo to**.
+4. Wybierz język. Otworzy się instrukcja konfiguracji. W skrócie:
    - zainstaluj darmowy sterownik **VB-CABLE** ([vb-audio.com/Cable](https://vb-audio.com/Cable/)) i uruchom komputer ponownie,
    - w Ustawieniach dźwięku zmień nazwę wyjścia „CABLE Input” na **HomePod**,
    - w menu ikony Nurt Audio (zasobnik obok zegara) wybierz swój głośnik.
-3. Od teraz: ikona głośnika na pasku zadań (albo `Win`+`Ctrl`+`V`) → **HomePod**.
+5. Od teraz: ikona głośnika na pasku zadań (albo `Win`+`Ctrl`+`V`) → **HomePod**.
 
 Nurt Audio sam włącza się razem z Windows (wyłączysz to w menu) i działa w tle w zasobniku.
+
+<details>
+<summary>Uruchamianie z kodu źródłowego (Python 3.11+)</summary>
+
+Pobierz kod (zielony przycisk **Code** → *Download ZIP*), rozpakuj i kliknij dwa razy **`Start Nurt Audio.bat`**. Za pierwszym razem skrypt tworzy osobne środowisko Pythona i instaluje biblioteki w wersjach z `requirements.txt` (ok. minuty). Potrzebny jest [Python 3.11+](https://www.python.org/downloads/) z zaznaczonym *Add python.exe to PATH*.
+</details>
 
 ## Co robi samo
 
@@ -35,9 +43,13 @@ Nurt Audio sam włącza się razem z Windows (wyłączysz to w menu) i działa w
 ## Gdy coś nie działa
 
 - **Nie widać HomePoda:** komputer i HomePod muszą być w tej samej sieci. Przy pierwszym połączeniu zezwól Pythonowi w Zaporze Windows na **sieci prywatne**. W aplikacji Dom ustaw dostęp do głośników na „Każdy w tej samej sieci”.
-- **Log:** `nurt-audio.log` w tym folderze (także `%APPDATA%\NurtAudio\nurt-audio.log`). Możesz też zamknąć Nurt Audio i uruchomić `Diagnostics (console).bat`, żeby widzieć log na żywo.
-- **Test dźwięku:** zamknij Nurt Audio i uruchom `Sound test.bat`. Nagra kilka sekund tego, co przechwytuje z Windows, i zagra na głośniku trzy dźwięki testowe. Dzięki temu widać, czy problem leży w przechwytywaniu dźwięku na komputerze, czy w połączeniu z głośnikiem. Wyniki zapisuje w folderze `diag/`.
-- **Usunięcie:** `Remove autostart.bat`, potem skasuj folder. VB-CABLE usuniesz jego instalatorem (*Remove Driver*).
+- **Log:** `nurt-audio.log` obok `NurtAudio.exe` (także `%APPDATA%\NurtAudio\nurt-audio.log`). Przy uruchamianiu z kodu źródłowego `Diagnostics (console).bat` pokazuje log na żywo.
+- **Test dźwięku:** zamknij Nurt Audio i uruchom `NurtAudio.exe --diag` (z kodu źródłowego: `Sound test.bat`). Nagra kilka sekund tego, co przechwytuje z Windows, i zagra na głośniku trzy dźwięki testowe. Dzięki temu widać, czy problem leży w przechwytywaniu dźwięku na komputerze, czy w połączeniu z głośnikiem. Wyniki zapisuje w folderze `diag/`.
+- **Usunięcie:** odznacz w menu *Uruchamiaj razem z Windows*, zamknij aplikację i usuń plik (przy uruchamianiu z kodu źródłowego to samo robi `Remove autostart.bat`). VB-CABLE usuniesz jego instalatorem (*Remove Driver*).
+
+## Budowanie pliku .exe
+
+`NurtAudio.exe` buduje się automatycznie przez GitHub Actions na maszynie z Windows (`.github/workflows/build.yml`) przy każdym opublikowanym wydaniu. Używa PyInstallera i wersji bibliotek z `requirements.txt`. Przed dołączeniem pliku do wydania build sprawdza, czy exe się uruchamia i ładuje wszystkie moduły (`--selftest`).
 
 ## Licencja i zależności
 

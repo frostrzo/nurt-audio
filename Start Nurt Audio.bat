@@ -13,7 +13,7 @@ set "PY="
 where py >nul 2>nul && set "PY=py -3"
 if not defined PY (where python >nul 2>nul && set "PY=python")
 if not defined PY goto nopython
-%PY% -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" || goto nopython
+%PY% -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)" || goto nopython
 %PY% -m venv .venv || goto fail
 ".venv\Scripts\python.exe" -m pip install --upgrade pip >nul
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt || goto fail
@@ -28,10 +28,10 @@ exit /b 0
 
 :nopython
 echo.
-echo  Python 3.10 or newer is required. Get it from https://www.python.org/downloads/
+echo  Python 3.11 or newer is required. Get it from https://www.python.org/downloads/
 echo  (tick "Add python.exe to PATH") and run this file again.
 echo.
-echo  Potrzebny jest Python 3.10 lub nowszy - https://www.python.org/downloads/
+echo  Potrzebny jest Python 3.11 lub nowszy - https://www.python.org/downloads/
 echo  (zaznacz "Add python.exe to PATH") i uruchom ten plik ponownie.
 start https://www.python.org/downloads/
 pause

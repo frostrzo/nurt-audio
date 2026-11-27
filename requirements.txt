@@ -1,6 +1,10 @@
-pyatv>=0.16
-soundcard>=0.4.3
-numpy
-pystray>=0.19
-pillow
-six
+# Exact versions known to work (tested on Windows 11, Python 3.14).
+# Pinned on purpose: newer releases have broken things before (srptools 2.0 broke HomePod pairing).
+pyatv==0.18.0
+srptools==1.0.1
+six==1.17.0
+soundcard==0.4.6
+numpy==2.5.5; python_version >= "3.12"
+numpy==2.4.6; python_version < "3.12"
+pystray==0.19.5
+pillow==13.0.0

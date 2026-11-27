@@ -4,16 +4,24 @@
 
 Nurt Audio sends your Windows PC's sound to a HomePod (including HomePod mini) or any other AirPlay speaker. The HomePod shows up in Windows' normal list of sound outputs: pick it like you'd pick headphones, and the sound comes out of the HomePod.
 
-## Getting started
+## Download and install
 
-1. Double-click **`Start Nurt Audio.bat`**. The first time, it installs the required libraries (about a minute). You need [Python 3.10+](https://www.python.org/downloads/), installed with *Add python.exe to PATH* ticked.
-2. Choose your language (English or Polish). The setup guide then opens (`nurt_audio/guide_en.html`). In short:
+1. Open **[Releases](../../releases/latest)** and download **`NurtAudio.exe`**. No Python or anything else needed.
+2. Move it somewhere permanent, e.g. `Documents\Nurt Audio\`. It will start with Windows from there.
+3. Run it. Windows may show *“Windows protected your PC”*, because the app isn't code-signed (signing certificates are expensive for a free project). Click **More info → Run anyway**.
+4. Choose your language. The setup guide opens. In short:
    - install the free **VB-CABLE** driver ([vb-audio.com/Cable](https://vb-audio.com/Cable/)) and restart your PC,
    - in Sound settings, rename the “CABLE Input” output to **HomePod**,
    - in the Nurt Audio tray menu (next to the clock), pick your speaker.
-3. From then on: click the speaker icon on the taskbar (or press `Win`+`Ctrl`+`V`) and choose **HomePod**.
+5. From then on: click the speaker icon on the taskbar (or press `Win`+`Ctrl`+`V`) and choose **HomePod**.
 
 Nurt Audio starts with Windows (you can turn that off in the menu) and runs quietly in the system tray.
+
+<details>
+<summary>Run from source instead (Python 3.11+)</summary>
+
+Download the code (green **Code** button → *Download ZIP*), unzip it and double-click **`Start Nurt Audio.bat`**. The first time, it creates a private Python environment and installs the pinned libraries from `requirements.txt` (about a minute). You need [Python 3.11+](https://www.python.org/downloads/), installed with *Add python.exe to PATH* ticked.
+</details>
 
 ## What it does automatically
 
@@ -35,13 +43,17 @@ Nurt Audio starts with Windows (you can turn that off in the menu) and runs quie
 ## Troubleshooting
 
 - **HomePod not found:** the PC and HomePod must be on the same network. On the first connection, allow Python through Windows Firewall for **private networks**. In the Home app, set speaker access to “Anyone on the same network”.
-- **Log:** `nurt-audio.log` in this folder (also `%APPDATA%\NurtAudio\nurt-audio.log`). You can also quit Nurt Audio and run `Diagnostics (console).bat` to watch the log live.
-- **Sound test:** quit Nurt Audio and run `Sound test.bat`. It records a few seconds of what it captures from Windows and plays three test tones on the speaker, so you can tell whether a problem comes from capturing the sound on the PC or from the connection to the speaker. Results are saved in `diag/`.
-- **Uninstall:** run `Remove autostart.bat`, then delete the folder. Remove VB-CABLE with its own installer (*Remove Driver*).
+- **Log:** `nurt-audio.log` next to `NurtAudio.exe` (also `%APPDATA%\NurtAudio\nurt-audio.log`). When running from source, `Diagnostics (console).bat` shows the log live.
+- **Sound test:** quit Nurt Audio and run `NurtAudio.exe --diag` (from source: `Sound test.bat`). It records a few seconds of what it captures from Windows and plays three test tones on the speaker, so you can tell whether a problem comes from capturing the sound on the PC or from the connection to the speaker. Results are saved in `diag/`.
+- **Uninstall:** untick *Start with Windows* in the menu, quit, and delete the app (`Remove autostart.bat` does the same when running from source). Remove VB-CABLE with its own installer (*Remove Driver*).
 
 ## How it works
 
 Windows apps play into VB-CABLE. Nurt Audio records the other end of the cable through WASAPI ([soundcard](https://github.com/bastibe/SoundCard)) and streams it live over AirPlay using [pyatv](https://github.com/postlund/pyatv)'s RAOP implementation, through a custom real-time audio source. Windows endpoint volume is read through the Core Audio COM API (`IAudioEndpointVolume`) and applied to the speaker.
+
+## Building the .exe
+
+`NurtAudio.exe` is built automatically by GitHub Actions on a Windows machine (`.github/workflows/build.yml`) whenever a release is published, using PyInstaller and the pinned versions in `requirements.txt`. The build checks that the exe starts and loads all its modules (`--selftest`) before attaching it to the release.
 
 ## License and dependencies
 
