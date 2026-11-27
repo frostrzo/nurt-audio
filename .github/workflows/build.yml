@@ -1,0 +1,63 @@
+# Builds NurtAudio.exe on a Windows machine at GitHub.
+# - every published release gets NurtAudio.exe (and a zip of it) attached automatically
+# - it can also be started by hand from the Actions tab ("Run workflow") to test a build
+name: Build Windows app
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller==6.22.3
+
+      - name: Make the app icon
+        run: python -c "from nurt_audio.tray import make_icon; make_icon('streaming').save('icon.ico', sizes=[(16,16),(24,24),(32,32),(48,48),(64,64)])"
+
+      - name: Build NurtAudio.exe
+        run: >
+          pyinstaller --noconfirm --onefile --windowed --name NurtAudio --icon icon.ico
+          --collect-all pyatv --collect-all zeroconf --collect-all soundcard
+          --collect-submodules pystray --hidden-import pystray._win32
+          --add-data "nurt_audio/guide_en.html;nurt_audio"
+          --add-data "nurt_audio/guide_pl.html;nurt_audio"
+          app_entry.py
+
+      - name: Self-test the exe (all modules load)
+        run: |
+          $p = Start-Process -FilePath dist\NurtAudio.exe -ArgumentList "--selftest" -Wait -PassThru
+          Get-Content dist\selftest.log
+          if ($p.ExitCode -ne 0) { exit 1 }
+          Remove-Item dist\selftest.log
+
+      - name: Package
+        run: |
+          New-Item -ItemType Directory -Force release | Out-Null
+          Copy-Item dist\NurtAudio.exe release\
+          Compress-Archive -Path dist\NurtAudio.exe, LICENSE, README.md, README.pl.md -DestinationPath release\NurtAudio-windows.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NurtAudio-windows
+          path: release/*
+
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" release\NurtAudio.exe release\NurtAudio-windows.zip --clobber
