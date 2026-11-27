@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Nurt Audio – setup</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#060d12;--p:#0d1b24;--l:#1d3a48;--t:#e4f1f5;--m:#89a3ad;--a:#5ff2d6}
+body{margin:0;background:var(--bg);color:var(--t);font:15.5px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:30px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--m);margin:0 0 36px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:16px;background:var(--p);border:1px solid var(--l);border-radius:16px;padding:20px 22px;margin:14px 0}
+.n{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#5ff2d6,#4b7bff);color:#04121a;font-weight:800;display:grid;place-items:center;font-size:18px}
+h2{font-size:17px;margin:2px 0 6px}
+p,li{color:#c9dce2}
+ol,ul{padding-left:20px;margin:6px 0}
+b{color:var(--t)}
+kbd,code{background:#122733;border:1px solid var(--l);border-radius:6px;padding:1px 6px;font-size:13.5px}
+a{color:var(--a)}
+.tip{border-left:3px solid var(--a);padding:10px 14px;background:#0a1820;border-radius:0 10px 10px 0;color:var(--m);margin:28px 0 0}
+.tip b{color:var(--t)}
+</style></head><body><main>
+<h1>Your HomePod as a PC speaker</h1>
+<p class="lead">One-time setup, about 5 minutes. After that your HomePod is just another sound output in Windows.</p>
+
+<div class="step"><div class="n">1</div><div>
+<h2>Install the free VB‑CABLE virtual output</h2>
+<ol>
+<li>Go to <a href="https://vb-audio.com/Cable/">vb-audio.com/Cable</a> and download <b>VBCABLE_Driver_Pack</b> (Windows).</li>
+<li>Unzip it (<i>Extract all</i>), right-click <code>VBCABLE_Setup_x64.exe</code> → <b>Run as administrator</b> → <b>Install Driver</b>.</li>
+<li>Restart your computer.</li>
+</ol>
+<p>VB‑CABLE adds a “CABLE Input” output to Windows. Nurt Audio picks up the sound from it and sends it to your HomePod.</p>
+</div></div>
+
+<div class="step"><div class="n">2</div><div>
+<h2>Rename that output to “HomePod”</h2>
+<p><b>Windows 11:</b> Settings → System → Sound → under <i>Output</i> click <b>CABLE Input</b> → <b>Rename</b> at the top → type <code>HomePod</code>.</p>
+<p><b>Windows 10:</b> right-click the speaker icon → Sounds → <i>Playback</i> tab → double-click <b>CABLE Input</b> → type <code>HomePod</code> in the name field.</p>
+</div></div>
+
+<div class="step"><div class="n">3</div><div>
+<h2>Pick your speaker in Nurt Audio</h2>
+<p>Right-click the Nurt Audio icon in the system tray next to the clock (it may be hidden under the <kbd>^</kbd> arrow) → <b>Speaker</b> → choose your HomePod. If you only have one, it is picked automatically.</p>
+<p>On the first connection Windows Firewall may ask about network access. Allow it for <b>private networks</b> – the HomePod needs to be able to talk back to your PC.</p>
+</div></div>
+
+<div class="step"><div class="n">4</div><div>
+<h2>Done – switch to it like headphones</h2>
+<p>Click the speaker icon on the taskbar (or press <kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>V</kbd>) and choose <b>HomePod</b>. After a moment the sound comes out of your HomePod. To go back, pick your usual speakers or headphones again.</p>
+<ul>
+<li>Control the volume as usual in Windows (volume keys, slider, mute) – Nurt Audio applies it to the HomePod.</li>
+<li>After 15 minutes of silence Nurt Audio releases the HomePod and reconnects by itself when something plays again.</li>
+<li>If you play something on the HomePod from your iPhone, the PC steps aside and only comes back when something new starts playing on the computer.</li>
+</ul>
+</div></div>
+
+<p class="tip"><b>HomePod not showing up?</b> Your PC and HomePod must be on the same network. In the Home app on your iPhone: Home Settings → Speakers &amp; TV → set access to “Anyone on the same network” (wording may vary slightly), with no password.<br><br>
+<b>Latency:</b> AirPlay buffers audio, about 1.5 s by default. It doesn’t matter for music, but with video the voices can lag behind the picture. Use <i>Latency → Low</i> (~0.5 s) or <i>Minimal</i> (~0.3 s) in the menu – lower values are more sensitive to weak Wi‑Fi.<br><br>
+<b>Without installing a driver:</b> <i>Mode → Always send all computer audio</i> sends everything your PC plays to the HomePod. In that mode the sound also keeps playing from your normal speakers.</p>
+</main></body></html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Nurt Audio – konfiguracja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#060d12;--p:#0d1b24;--l:#1d3a48;--t:#e4f1f5;--m:#89a3ad;--a:#5ff2d6}
+body{margin:0;background:var(--bg);color:var(--t);font:15.5px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:30px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--m);margin:0 0 36px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:16px;background:var(--p);border:1px solid var(--l);border-radius:16px;padding:20px 22px;margin:14px 0}
+.n{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#5ff2d6,#4b7bff);color:#04121a;font-weight:800;display:grid;place-items:center;font-size:18px}
+h2{font-size:17px;margin:2px 0 6px}
+p,li{color:#c9dce2}
+ol,ul{padding-left:20px;margin:6px 0}
+b{color:var(--t)}
+kbd,code{background:#122733;border:1px solid var(--l);border-radius:6px;padding:1px 6px;font-size:13.5px}
+a{color:var(--a)}
+.tip{border-left:3px solid var(--a);padding:10px 14px;background:#0a1820;border-radius:0 10px 10px 0;color:var(--m);margin:28px 0 0}
+.tip b{color:var(--t)}
+</style></head><body><main>
+<h1>HomePod jako głośnik komputera</h1>
+<p class="lead">Jednorazowa konfiguracja, około 5 minut. Potem HomePod będzie zwykłym wyjściem dźwięku na liście w Windows.</p>
+
+<div class="step"><div class="n">1</div><div>
+<h2>Zainstaluj darmowe wirtualne wyjście VB‑CABLE</h2>
+<ol>
+<li>Wejdź na <a href="https://vb-audio.com/Cable/">vb-audio.com/Cable</a> i pobierz <b>VBCABLE_Driver_Pack</b> (Windows).</li>
+<li>Rozpakuj ZIP (<i>Wyodrębnij wszystkie</i>), kliknij prawym <code>VBCABLE_Setup_x64.exe</code> → <b>Uruchom jako administrator</b> → <b>Install Driver</b>.</li>
+<li>Uruchom komputer ponownie.</li>
+</ol>
+<p>VB‑CABLE dodaje do Windows wyjście „CABLE Input”. Nurt Audio odbiera z niego dźwięk i wysyła go na HomePoda.</p>
+</div></div>
+
+<div class="step"><div class="n">2</div><div>
+<h2>Nazwij to wyjście „HomePod”</h2>
+<p><b>Windows 11:</b> Ustawienia → System → Dźwięk → w sekcji <i>Wyjście</i> kliknij <b>CABLE Input</b> → na górze <b>Zmień nazwę</b> → wpisz <code>HomePod</code>.</p>
+<p><b>Windows 10:</b> prawy klik na ikonę głośnika → Dźwięki → zakładka <i>Odtwarzanie</i> → dwuklik na <b>CABLE Input</b> → w polu nazwy wpisz <code>HomePod</code>.</p>
+</div></div>
+
+<div class="step"><div class="n">3</div><div>
+<h2>Wybierz swój głośnik w Nurt Audio</h2>
+<p>Kliknij prawym ikonę Nurt Audio w zasobniku obok zegara (czasem jest ukryta pod strzałką <kbd>^</kbd>) → <b>Głośnik</b> → wybierz HomePoda. Jeśli masz tylko jeden, wybierze się sam.</p>
+<p>Przy pierwszym połączeniu Zapora Windows może zapytać o dostęp do sieci. Zezwól dla <b>sieci prywatnych</b>, bo HomePod musi móc odpowiadać komputerowi.</p>
+</div></div>
+
+<div class="step"><div class="n">4</div><div>
+<h2>Gotowe – przełączaj jak słuchawki</h2>
+<p>Kliknij ikonę głośnika na pasku zadań (albo <kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>V</kbd>) i wybierz <b>HomePod</b>. Dźwięk po chwili zacznie lecieć z HomePoda. Żeby wrócić, wybierz z powrotem swoje głośniki albo słuchawki.</p>
+<ul>
+<li>Głośność regulujesz normalnie w Windows (klawisze, suwak, wyciszenie), a Nurt Audio ustawia ją na HomePodzie.</li>
+<li>Gdy przez 15 minut nic nie gra, Nurt Audio zwalnia HomePoda. Połączy się sam, gdy znów coś zagra.</li>
+<li>Jeśli w tym czasie puścisz coś na HomePoda z iPhone’a, komputer ustąpi i wróci dopiero, gdy na komputerze zacznie grać coś nowego.</li>
+</ul>
+</div></div>
+
+<p class="tip"><b>Nie widać HomePoda?</b> Komputer i HomePod muszą być w tej samej sieci. W aplikacji Dom na iPhonie: Ustawienia domu → Głośniki i telewizory → dostęp ustaw na „Każdy w tej samej sieci” (nazwy mogą się nieco różnić), bez hasła.<br><br>
+<b>Opóźnienie:</b> AirPlay buforuje dźwięk, domyślnie ok. 1,5 s. Do muzyki to bez znaczenia, ale w filmach głos może się rozjeżdżać z obrazem. W menu <i>Opóźnienie</i> wybierz <i>Niskie</i> (~0,5 s) albo <i>Minimalne</i> (~0,3 s). Niższe wartości są bardziej wrażliwe na słabe Wi‑Fi.<br><br>
+<b>Bez instalowania sterownika:</b> menu <i>Tryb → Zawsze cały dźwięk komputera</i> wysyła na HomePoda wszystko, co gra komputer. Wtedy dźwięk leci też z normalnych głośników.</p>
+</main></body></html>
