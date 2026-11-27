@@ -19,18 +19,19 @@ from . import capture
 from .controller import Config, DATA
 from .engine import RATE, PcmBuffer, Sender
 from .i18n import lang, set_lang
+from .paths import APP_DIR
 
 
 def L(en: str, pl: str) -> str:
     return pl if lang() == "pl" else en
 
-OUT = Path(__file__).resolve().parent.parent / "diag"
-OUT.mkdir(exist_ok=True)
+OUT = APP_DIR / "diag"
 REPORT = OUT / "result.txt"
 lines: list[str] = []
 
 
 def say(msg: str = "") -> None:
+    OUT.mkdir(exist_ok=True)
     print(msg, flush=True)
     lines.append(msg)
     REPORT.write_text("\n".join(lines), encoding="utf-8")

@@ -13,6 +13,7 @@ from PIL import Image, ImageDraw
 from . import __version__
 from .controller import DATA, Controller
 from .i18n import LANGS, lang, set_lang, t
+from .paths import APP_DIR, FROZEN
 
 log = logging.getLogger("nurt_audio.tray")
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
@@ -69,10 +70,12 @@ def set_autostart(on: bool) -> None:
         return
     import winreg
 
-    exe = Path(sys.executable)
-    pyw = exe.with_name("pythonw.exe") if exe.name.lower() == "python.exe" else exe
-    launcher = Path(__file__).resolve().parent.parent / "NurtAudio.pyw"
-    cmd = f'"{pyw}" "{launcher}"'
+    if FROZEN:
+        cmd = f'"{sys.executable}"'
+    else:
+        exe = Path(sys.executable)
+        pyw = exe.with_name("pythonw.exe") if exe.name.lower() == "python.exe" else exe
+        cmd = f'"{pyw}" "{APP_DIR / "NurtAudio.pyw"}"'
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as k:
         if on:
             winreg.SetValueEx(k, APP_NAME, 0, winreg.REG_SZ, cmd)

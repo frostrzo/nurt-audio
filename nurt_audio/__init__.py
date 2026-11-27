@@ -1,4 +1,4 @@
-__version__ = "1.0.5"
+__version__ = "1.1.0"
 
 # pyatv 0.18 is written against srptools 1.x; srptools 2.0 changed its API (keyword-only
 # arguments, str instead of bytes) and breaks HomePod pairing. Ship the known-good copy and
