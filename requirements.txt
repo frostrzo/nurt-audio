@@ -1,0 +1,6 @@
+pyatv>=0.16
+soundcard>=0.4.3
+numpy
+pystray>=0.19
+pillow
+six

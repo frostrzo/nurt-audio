@@ -1,0 +1,8 @@
+# Python environment (created by "Start Nurt Audio.bat")
+.venv/
+__pycache__/
+*.pyc
+
+# logs and sound-test results (may contain recordings from your PC)
+*.log
+diag/
